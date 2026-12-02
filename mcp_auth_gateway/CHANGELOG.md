@@ -1,12 +1,10 @@
 # Changelog
 
-## 2.11.0
+## 2.11.1
 
-## [2.11.0](https://github.com/sigbit/mcp-auth-proxy/compare/v2.10.6...v2.11.0) (2026-11-15)
+## [2.11.1](https://github.com/sigbit/mcp-auth-proxy/compare/v2.11.0...v2.11.1) (2026-12-02)
 
 
-### Features
+### Bug Fixes
 
-* Add Subject claim to proxy logs ([#214](https://github.com/sigbit/mcp-auth-proxy/issues/214)) ([812b7db](https://github.com/sigbit/mcp-auth-proxy/commit/812b7db26f3c8a9f7ebdf69fb4a3d963f1c585cd))
-* **idp:** allow custom consent page text ([#217](https://github.com/sigbit/mcp-auth-proxy/issues/217)) ([03a6502](https://github.com/sigbit/mcp-auth-proxy/commit/03a650277e5fb51a936aa9bb9583911eaa428e49))
-* **oidc:** outbound PKCE + configurable prompt parameter ([#212](https://github.com/sigbit/mcp-auth-proxy/issues/212)) ([b8acdc8](https://github.com/sigbit/mcp-auth-proxy/commit/b8acdc8715cfcaf32edc5016854ab0f880f373e8))
+* **proxy:** strip client-supplied values for --proxy-headers ([#222](https://github.com/sigbit/mcp-auth-proxy/issues/222)) ([15dcd12](https://github.com/sigbit/mcp-auth-proxy/commit/15dcd124f95d05cded48f8b6f571ec580d173561))
