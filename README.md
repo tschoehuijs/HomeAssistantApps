@@ -12,20 +12,14 @@ Because this is a personal project, please be aware that **issues or pull reques
 ### The Add-ons
 All credit for the actual software goes to their respective creators. You can find the original projects here:
 
-* [**Wizarr**](https://github.com/wizarrrrr/wizarr) - Media Management Software (MIT License)
-* [**Tracearr**](https://github.com/connorgallopo/Tracearr) - Monitoring platform for Plex, Jellyfin, and Emby (AGPL-3.0 License)
 * [**Chaptarr**](https://github.com/Chaptarr/chaptarr) - Audiobook and eBook collection manager (GPL-3.0 License)
-* [**Vinted MCP Server**](https://github.com/andrijdavid/vinted-mcp) - MCP tools for Vinted marketplace search, listings, sellers, and price analysis.
 
 Each app has its own `DOCS.md` with configuration, usage, updates, and troubleshooting guidance. In Home Assistant, open the app's **Documentation** tab.
 
 ### Licenses
 This repository contains wrappers for open-source projects. Please consult the upstream license and the `LICENSE` file, where provided, in each add-on folder:
 
-* **Wizarr Add-on:** MIT License
-* **Tracearr Add-on:** AGPL-3.0 License
 * **Chaptarr Add-on:** GPL-3.0 License
-* **Vinted MCP Server:** See [upstream license](https://github.com/andrijdavid/vinted-mcp/blob/main/LICENSE.md).
 
 ### Installation
 
@@ -39,6 +33,5 @@ To add this repository manually and install the apps in Home Assistant:
 4. Add this repository: `https://github.com/tschoehuijs/HomeAssistantApps`.
 5. Close the dialog and use **Reload** from the store menu.
 6. Find this repository at the bottom of the store.
-7. Select the app you want (Wizarr, Tracearr, Chaptarr, or Vinted MCP Server) and click **Install**.
+7. Select the app you want and click **Install**.
 8. Review the **Configuration** and **Network** settings before starting.
-
