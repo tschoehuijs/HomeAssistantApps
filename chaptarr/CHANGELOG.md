@@ -1,27 +1,23 @@
 # Changelog
 
-## 0.9.1001
+## 0.9.1002
 
 ## New
-- Apps connected through Chaptarr's audiobook or ebook address, like Seerr, now see books you already have as complete (100%).
-- Author pages now show when the metadata server last changed the author data saved in Chaptarr.
-- The API now returns when each book was last searched (lastSearchTime), as Sonarr does for episodes (#394). Thanks @NginxL (PR #399).
-- For anyone who has turned on Tag Audio Files with Metadata (Settings > Metadata, off by default): audio tags now include the series and its number, and with "keep in sync" they update when a book's series changes.
-- Also Embed/Replace Cover Art, for the same users: when Chaptarr writes a file's tags, it also puts in the matched edition's cover, replacing different embedded art (on by default).
-- Also for tag writing: tags aren't written when your files' length differs from the matched edition's by more than 5%, so the wrong book's details don't end up in your files (on by default). With Clean matched tags, M4B conversion keeps the source tags in that case.
-- Retag on the author list follows the Audiobooks or Ebooks tab, and the Retag preview explains which files will be skipped and why.
+- A large matching refactor is coming "soon", including cleaner matching logs. Until then, this release has several smaller matching fixes.
+- Chaptarr now reads every useful text tag from EPUB, Kindle, PDF and audio files, such as the narrator field in an M4B, and File Details lists them all. Files already in your library keep their saved tags until the file changes or you use Purge & Re-add Author. Refresh Files and Retry Match on Unmapped Files reread each file once with the new reader, so their first run after updating can take longer.
+- The Books page and Wanted sort titles by the edition title they show, ignoring leading quotes and brackets, and the ebook tabs of Books, Wanted and Author Details no longer show a Narrator column. Books Overview now keeps its own options instead of sharing the author list's, so you may need to set them again, and the "In Library" filter is now called "Library". Thanks @bhoffman20 (PR #296).
+- ASINs in your files now go through the same checks as any other match, including your Match mode (Strict, Balanced or Loose), so an ASIN no longer decides a match by itself. An ISBN in the tags can now find its edition, as long as it's a complete, valid ISBN and the title is in the tags too.
+- Pseudonyms are no longer used for matching until I clean the polluted Hardcover alias fields out of authors on the server. Once that's done, matching will use true alternate spellings and formats of each name. Until then, a file, release or folder credited to a pen name only matches an author you have under that name; differences in punctuation, initials, name order or a missing middle name still match.
+- With Log Level set to Trace (Settings > General), the log now explains match decisions: why other books were turned down, how the top candidates ranked and what proved the winner.
 
 ## Fixed
-- Worked to improve the speed of the book list, its A-Z bar, the author list and Wanted on large libraries. The first start after updating builds new database indexes, which can take a little while on very large libraries. Thanks @elric667 (PR #169).
-- On very large libraries, author and book pages load much faster when many books have no cover yet. Thanks @jordanfelle (PR #237).
-- MyAnonaMouse: Chaptarr picks up MAM's renewed login cookie during its account check (#257), searches send apostrophes as written (#379), unsatisfied-slot protection counts per MAM account, saving the indexer keeps your VIP status and member class, and System > Status says when MAM's account reply can't be read. Thanks @director-mouse (PR #308), @nmbrg and @brandon-billings.
-- Authors waiting on the metadata server are retried less often over time, up to every six hours, instead of every five minutes forever (#359), and cancelling an author's setup now sticks. Thanks @elric667 (PR #368).
-- Author and book photos are kept when a provider fails, a refresh no longer undoes your photo choice, covers follow automatic edition changes, damaged images are refused, and an image host that can't be found is paused instead of being tried for every cover.
-- If you use Calibre, a library that can't be reached is paused, waiting longer each time up to fifteen minutes, and an unusable reply from Calibre is no longer counted as saved.
-- Single sign-on (OIDC) no longer loops back to the login page when Chaptarr's email rules turn an account away (missing, unverified or not allowed); the login page now says why (#340). Thanks @benane and @jtruland (PR #283).
-- PostgreSQL: if your database's ID counters fell behind its records (for example after moving your data over from SQLite), Chaptarr now repairs them at startup instead of failing with duplicate-ID errors. Existing records keep their IDs. Thanks compgeek500.
-- PostgreSQL: on a database server that isn't set to UTC, Chaptarr no longer saves dates shifted by the server's time zone, which could let a failed release be grabbed again. Dates saved before this update are left as they are.
-- Discord and Slack book-deleted and file-deleted notifications no longer show a stray $ in the title. Thanks Freeman.
-- Hardlinked imports stay shared with your download client. Chaptarr copies a file apart only when it rewrites its tags, which uses extra space for seeded files, and file dates and permissions apply to the shared file. Chaptarr skips tag writes when the file itself is a symbolic link.
-- Audio tag writes change only what differs and keep your files' own track and disc numbers, also with Scrub. The album comes from the matched edition, and so does the title for single-file books; multi-part books keep their part titles.
+- Wanted > Missing no longer lists or searches for books that aren't out yet in your format: a book where you picked the edition or narrator waits for that edition, and other books wait until any edition in that format is out. Missing and Cutoff Unmet also sort by the release date they show (#65). Thanks @Lauraisgreat97 for the report, @sebclark for tracking down the cause and @jordanfelle for reworking the Missing count (PR #204).
+- On large libraries, when a file's author isn't known yet, Chaptarr now only weighs books by your authors named in its tags, so other authors' books no longer crowd out the right one. Thanks Etumos.
+- An author who also narrates is no longer ignored as the narrator on other authors' audiobooks.
+- A date in your files now counts only when it matches an edition's release date, with the exact day ranking above just the year, and a near year no longer helps. Calibre's date added and an EPUB's last-edited date no longer count.
+- Genres and subject keywords in your files no longer count toward matching, so an ebook isn't matched to a bundle just because the bundle's title is in its keywords (#376). Thanks @defcon84 for the report.
+- Worked to improve the Books page and Bookshelf on large libraries, where they could time out or use a lot of memory (#290). Books now loads a page at a time in every view, except with a custom filter, and Select All and Search All still cover every matching book. Bookshelf loads each author's books as their row scrolls into view. The first start after updating fills in new sort keys, which can take a little while on very large libraries. Thanks @bhoffman20 (PRs #294, #295 and #296), @edsilberberg and @elric667 for the reports.
+- The Indexer column in Interactive Search is wider, and hovering a name shows it in full (#310). Thanks @elric667 (PR #350) and @3gvWSRtTH7Aaok for the report.
+- Goodreads list and series imports, and some Add New searches, could keep failing or coming back empty once Chaptarr had saved the same lookup twice. The first start after updating cleans up the duplicates (#223). Thanks @jordanfelle (PRs #206 and #252).
+- Kindle ebooks (AZW3 and MOBI) whose ISBN field holds something that isn't a valid ISBN no longer fail to import. Thanks @jordanfelle (PR #212).
 
